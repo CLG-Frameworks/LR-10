@@ -38,10 +38,11 @@ const AppProvider = ({ children }) => {
         try {
             const response = await fetch(API_URL);
             if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
+                dispatch({ type: "DISPLAY_ITEMS", payload: cartItems });
+                return;
             }
-            const cartItems = await response.json();
-            dispatch({ type: "DISPLAY_ITEMS", payload: cartItems });
+            const data = await response.json();
+            dispatch({ type: "DISPLAY_ITEMS", payload: data });
         } catch {
             dispatch({ type: "DISPLAY_ITEMS", payload: cartItems });
         }
