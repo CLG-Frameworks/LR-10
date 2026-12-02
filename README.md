@@ -1,35 +1,16 @@
-# Лабораторна робота 7 — TODO лист на React
+# React + Vite
 
-TODO лист з можливістю додавання, редагування та видалення завдань. Список зберігається в LocalStorage, тому не зникає після оновлення сторінки.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Можливості
+Currently, two official plugins are available:
 
-- додавання нового завдання;
-- редагування назви завдання;
-- видалення окремого завдання;
-- очищення всього списку;
-- повідомлення про дії (success / danger), які зникають через 3 секунди;
-- збереження списку в LocalStorage.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Структура
+## React Compiler
 
-- `src/App.jsx` — головний компонент: стан, обробка форми, робота з LocalStorage;
-- `src/components/List.jsx` — виведення списку завдань з кнопками редагування та видалення;
-- `src/components/Alert.jsx` — повідомлення про додавання, зміну або видалення.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Технології
+## Expanding the Oxlint configuration
 
-React, Vite, react-icons.
-
-## Запуск
-
-```bash
-npm install
-npm run dev
-```
-
-Збірка:
-
-```bash
-npm run build
-```
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
