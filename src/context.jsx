@@ -35,13 +35,20 @@ const AppProvider = ({ children }) => {
 
     const fetchData = async () => {
         dispatch({ type: "LOADING" });
-        const response = await fetch(API_URL);
-        const cartItems = await response.json();
-        dispatch({ type: "DISPLAY_ITEMS", payload: cartItems });
+        try {
+            const response = await fetch(API_URL);
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            const cartItems = await response.json();
+            dispatch({ type: "DISPLAY_ITEMS", payload: cartItems });
+        } catch {
+            dispatch({ type: "DISPLAY_ITEMS", payload: cartItems });
+        }
     };
 
     useEffect(() => {
-        fetchData();
+        void fetchData();
     }, []);
 
     useEffect(() => {
